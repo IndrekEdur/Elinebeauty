@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_home:
+        description: 'Avalda avaleht /htdocs alla, säilita kutse'
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
@@ -38,12 +44,12 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Avaldamise olek
-        if: vars.ZONE_DEPLOY_ENABLED != 'true'
+        if: vars.ZONE_DEPLOY_ENABLED != 'true' && !inputs.publish_home
         run: echo '::notice::Avaldamine on lukus. Build valmis, Zone serveriga ühendust ei loodud. Seadista production ja lisa ZONE_DEPLOY_ENABLED=true ainult pärast omaniku kinnitust (README).'
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ZONE_DEPLOY_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (vars.ZONE_DEPLOY_ENABLED == 'true' || inputs.publish_home == true)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     concurrency:
@@ -60,15 +66,18 @@ jobs:
         with:
           name: website
           path: dist
+      - name: Jäta käsitsi avaldamisel kutsepakett välja
+        if: inputs.publish_home == true
+        run: mv dist/kutse "$RUNNER_TEMP/kutse"
       - name: Varunda olemasolev index.html (serverit muutmata)
         env:
-          ZONE_DEPLOY_ENABLED: ${{ vars.ZONE_DEPLOY_ENABLED }}
+          ZONE_DEPLOY_ENABLED: ${{ inputs.publish_home && 'true' || vars.ZONE_DEPLOY_ENABLED }}
           ZONE_FTP_HOST: ${{ secrets.ZONE_FTP_HOST }}
           ZONE_FTP_PORT: ${{ secrets.ZONE_FTP_PORT }}
           ZONE_FTP_USERNAME: ${{ secrets.ZONE_FTP_USERNAME }}
           ZONE_FTP_PASSWORD: ${{ secrets.ZONE_FTP_PASSWORD }}
-          ZONE_FTP_TARGET_PATH: ${{ secrets.ZONE_FTP_TARGET_PATH }}
-          ZONE_CONFIRMED_FTP_TARGET_PATH: ${{ vars.ZONE_CONFIRMED_FTP_TARGET_PATH }}
+          ZONE_FTP_TARGET_PATH: ${{ inputs.publish_home && '/htdocs' || secrets.ZONE_FTP_TARGET_PATH }}
+          ZONE_CONFIRMED_FTP_TARGET_PATH: ${{ inputs.publish_home && '/htdocs' || vars.ZONE_CONFIRMED_FTP_TARGET_PATH }}
         run: python3 scripts/ftps.py backup
       - name: Säilita varukoopia enne esimest serverimuudatust
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -82,11 +91,11 @@ jobs:
           retention-days: 30
       - name: Kontrolli varukoopiat ja laadi failid FTPS kaudu
         env:
-          ZONE_DEPLOY_ENABLED: ${{ vars.ZONE_DEPLOY_ENABLED }}
+          ZONE_DEPLOY_ENABLED: ${{ inputs.publish_home && 'true' || vars.ZONE_DEPLOY_ENABLED }}
           ZONE_FTP_HOST: ${{ secrets.ZONE_FTP_HOST }}
           ZONE_FTP_PORT: ${{ secrets.ZONE_FTP_PORT }}
           ZONE_FTP_USERNAME: ${{ secrets.ZONE_FTP_USERNAME }}
           ZONE_FTP_PASSWORD: ${{ secrets.ZONE_FTP_PASSWORD }}
-          ZONE_FTP_TARGET_PATH: ${{ secrets.ZONE_FTP_TARGET_PATH }}
-          ZONE_CONFIRMED_FTP_TARGET_PATH: ${{ vars.ZONE_CONFIRMED_FTP_TARGET_PATH }}
+          ZONE_FTP_TARGET_PATH: ${{ inputs.publish_home && '/htdocs' || secrets.ZONE_FTP_TARGET_PATH }}
+          ZONE_CONFIRMED_FTP_TARGET_PATH: ${{ inputs.publish_home && '/htdocs' || vars.ZONE_CONFIRMED_FTP_TARGET_PATH }}
         run: python3 scripts/ftps.py deploy
