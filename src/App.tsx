@@ -58,7 +58,7 @@ export default function App() {
         <div className="gallery-grid">{gallery.map((item, index) => <button className="gallery-item" key={item.src} onClick={() => setPhoto(index)} aria-label={`Suurenda pilti: ${item.alt}`}><Photo src={item.src} alt={item.alt} /><span><span>{item.label}</span><span aria-hidden="true">＋</span></span></button>)}</div>
       </section>
 
-      <section className="booking-banner"><Monogram /><p className="eyebrow">HETK ISEENDALE</p><h2>Sinu aeg. <em>Sinu ilu.</em></h2><p>Anna endale aega peatuda ja enda eest hoolitseda.</p><BookingButton onClick={() => setBooking(true)} className="button-light" /><p className="booking-status">Veebibroneerimine ei ole veel avatud.</p></section>
+      <section className="booking-banner"><Monogram /><p className="eyebrow">HETK ISEENDALE</p><h2>Sinu aeg. <em>Sinu ilu.</em></h2><p>Anna endale aega peatuda ja enda eest hoolitseda.</p><BookingButton onClick={() => setBooking(true)} className="button-light" /><p className="booking-status">{site.bookingUrl?.startsWith('https://') ? 'Broneerimiseks avaneb Taimli broneerimissüsteem.' : 'Veebibroneerimine ei ole veel avatud.'}</p></section>
 
       <section className="section contact-section" id="kontakt"><SectionHeading eyebrow="06 / VÕTA ÜHENDUST" title={<>Võta meiega <em>ühendust.</em></>} />
         <div className="contact-grid"><div><dl className="contact-details"><div><dt>KÜLASTA MEID</dt><dd>{site.address ?? 'Aadress lisamisel'}</dd></div><div><dt>TELEFON</dt><dd>{site.phone ? <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a> : 'Telefon lisamisel'}</dd></div><div><dt>E-POST</dt><dd>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : 'E-posti aadress lisamisel'}</dd></div></dl>

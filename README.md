@@ -2,7 +2,7 @@
 
 Eestikeelne, mobiilisõbralik ilusalongi ja esteetilise kliiniku veebilehe esimene versioon. React + Vite + TypeScript + Tailwind CSS. Zone vajab ainult `dist/` staatilisi faile, mitte Node.js serverit. Build eelrenderdab lehe sisu HTML-i; React lisab interaktsioonid. Fondid ja pildid serveeritakse kohalikult.
 
-**Staatus:** muudatused valmistatakse ette ülevaatamiseks, automaatne avaldamine on lukus. Erle Eduri ja Cristina Landi nimed, rollid ning portreed ja Tatari 25 aadress pärinevad omanikult. Ruumipildid on märgistatud visualiseeringutena; hinnad on täpsustamisel. Broneerimisel kuvatakse teade, kontaktvorm on keelatud. Kontaktialas on väline Google Mapsi kaart ja omaniku parkimisjuhis.
+**Staatus:** muudatused valmistatakse ette ülevaatamiseks, automaatne avaldamine on lukus. Erle Eduri ja Cristina Landi nimed, rollid ning portreed ja Tatari 25 aadress pärinevad omanikult. Ruumipildid on märgistatud visualiseeringutena; hinnad on täpsustamisel. Broneerimisnupud avavad Taimli broneerimissüsteemi, kontaktvorm on keelatud. Kontaktialas on väline Google Mapsi kaart ja omaniku parkimisjuhis.
 
 ## Kohalik arendus
 
@@ -79,7 +79,7 @@ Zone'i ametlik juhend: https://www.zone.ee/help/kb/kirjade-saatmine-veebiserveri
 
 Pildi lisamisel pane fail `public/images/` kausta ning lisa kirje `gallery` massiivi koos sisulise eestikeelse alt-tekstiga. Soovituslik laius 1200–1600 px, optimeeritud WebP/JPEG. Spetsialistide fotod asenda nende loal kasutatavate tegelike fotodega. Näidissildid eemalda alles kinnitatud sisu korral.
 
-`site.bookingUrl` on praegu `null`. Lisa hiljem kontrollitud HTTPS broneerimislink: sama link jõuab kõikidesse broneerimisnuppudesse. Uuenda ka broneerimisala olekuteksti. `site.mapsEmbedUrl` aktsepteerib Google Mapsi `https://www.google.com/maps?...` URL-i. Enne välise kaardi või teenuse lisamist vaata üle privaatsusteave. Kontaktvormi avamiseks tuleb eraldi lisada backend, serveripoolne valideerimine, rämpspostikaitse, privaatsustingimused ning tegelikud saatmise/vea/õnnestumise olekud; praegune vorm ei saada midagi.
+`site.bookingUrl` on `https://taim.li/s/eline-beauty`. Sama kontrollitud HTTPS-link jõuab kõikidesse broneerimisnuppudesse. Broneerimisala olekutekst muutub vastavalt lingi olemasolule. `site.mapsEmbedUrl` aktsepteerib Google Mapsi `https://www.google.com/maps?...` URL-i. Enne välise kaardi või teenuse lisamist vaata üle privaatsusteave. Kontaktvormi avamiseks tuleb eraldi lisada backend, serveripoolne valideerimine, rämpspostikaitse, privaatsustingimused ning tegelikud saatmise/vea/õnnestumise olekud; praegune vorm ei saada midagi.
 
 ## GitHub Actions: ettevalmistus
 
